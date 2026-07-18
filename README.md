@@ -1,47 +1,41 @@
-<div align="center">
-<img alt="Portfolio" src="https://github.com/dillionverma/portfolio/assets/16860528/57ffca81-3f0a-4425-b31d-094f61725455" width="90%">
-</div>
+# Om Patil — Portfolio
 
-# Portfolio [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fdillionverma%2Fportfolio)
+A personal portfolio website built to showcase my work as a Frontend Developer, currently a 4th year B.E. student at D Y Patil College of Engineering, Akurdi, Pune.
 
-Built with next.js, [shadcn/ui](https://ui.shadcn.com/), and [magic ui](https://magicui.design/), deployed on Vercel.
+## About
 
-# Features
+I love building clean, fast UIs and crafting thoughtful web experiences. Alongside frontend development, I'm also learning Data Structures & Algorithms (DSA) to sharpen my problem-solving skills.
 
-- Setup only takes a few minutes by editing the [single config file](./src/data/resume.tsx)
-- Built using Next.js 14, React, Typescript, Shadcn/UI, TailwindCSS, Framer Motion, Magic UI
-- Includes a blog
-- Responsive for different devices
-- Optimized for Next.js and Vercel
+## Built With
 
-# Getting Started Locally
+- **Next.js** — React framework
+- **TypeScript**
+- **Tailwind CSS** — styling
+- **Magic UI** — animated UI components
+- **shadcn/ui** — base component library
+- **Framer Motion** — animations
 
-1. Clone this repository to your local machine:
+## Sections
 
-   ```bash
-   git clone https://github.com/dillionverma/portfolio
-   ```
+- **Home** — intro and quick bio
+- **About** — background and interests
+- **Education** — D Y Patil College of Engineering (2023–2027)
+- **Skills** — JavaScript, React, Next.js, Tailwind CSS, Java, Firebase
+- **Projects**
+  - **Moodle** — a mood tracking website to log and monitor daily moods
+- **Contact** — email and social links
 
-2. Move to the cloned directory
+## Getting Started
 
-   ```bash
-   cd portfolio
-   ```
+```bash
+pnpm install
+pnpm dev
+```
 
-3. Install dependencies:
+Open [http://localhost:3000](http://localhost:3000) to view it locally.
 
-   ```bash
-   pnpm install
-   ```
+## Connect
 
-4. Start the local Server:
-
-   ```bash
-   pnpm dev
-   ```
-
-5. Open the [Config file](./src/data/resume.tsx) and make changes
-
-# License
-
-Licensed under the [MIT license](https://github.com/dillionverma/portfolio/blob/main/LICENSE.md).
+- GitHub: [@Ompatil45](https://github.com/Ompatil45)
+- LinkedIn: [Om Patil](https://www.linkedin.com/in/om-patil-5269742a4)
+- X: [@OmPatil10625209](https://x.com/OmPatil10625209)
