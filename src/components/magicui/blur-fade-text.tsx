@@ -65,7 +65,7 @@ const BlurFadeText = ({
   }
 
   return (
-    <div className="flex">
+    <div className="flex min-w-0 w-full">
       <motion.span
         initial="hidden"
         animate="visible"
@@ -75,7 +75,7 @@ const BlurFadeText = ({
           delay,
           ease: "easeOut",
         }}
-        className={cn("inline-block", className)}
+        className={cn("block min-w-0", className)}
       >
         {text}
       </motion.span>

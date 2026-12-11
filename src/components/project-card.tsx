@@ -61,7 +61,7 @@ export function ProjectCard({
         className
       )}
     >
-      <div className="relative shrink-0">
+      {(image || video) && <div className="relative shrink-0">
         <Link
           href={href || "#"}
           target="_blank"
@@ -83,33 +83,12 @@ export function ProjectCard({
             <div className="w-full h-48 bg-muted" />
           )}
         </Link>
-        {links && links.length > 0 && (
-          <div className="absolute top-2 right-2 flex flex-wrap gap-2">
-            {links.map((link, idx) => (
-              <Link
-                href={link.href}
-                key={idx}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <Badge
-                  className="flex items-center gap-1.5 text-xs bg-black text-white hover:bg-black/90"
-                  variant="default"
-                >
-                  {link.icon}
-                  {link.type}
-                </Badge>
-              </Link>
-            ))}
-          </div>
-        )}
-      </div>
+      </div>}
       <div className="p-6 flex flex-col gap-3 flex-1">
         <div className="flex items-start justify-between gap-2">
           <div className="flex flex-col gap-1">
             <h3 className="font-semibold">{title}</h3>
-            <time className="text-xs text-muted-foreground">{dates}</time>
+            {dates && <time className="text-xs text-muted-foreground">{dates}</time>}
           </div>
           <Link
             href={href || "#"}
@@ -124,6 +103,24 @@ export function ProjectCard({
         <div className="text-xs flex-1 prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
           <Markdown>{description}</Markdown>
         </div>
+        {links && links.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {links.map((projectLink) => (
+              <Link
+                href={projectLink.href}
+                key={projectLink.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
+              >
+                <Badge className="flex items-center gap-1.5 text-xs" variant="secondary">
+                  {projectLink.icon}
+                  {projectLink.type}
+                </Badge>
+              </Link>
+            ))}
+          </div>
+        )}
         {tags && tags.length > 0 && (
           <div className="flex flex-wrap gap-1 mt-auto">
             {tags.map((tag) => (

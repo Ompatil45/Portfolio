@@ -2,7 +2,6 @@
 
 import { ImageResponse } from "next/og";
 import { allPosts } from "content-collections";
-import { DATA } from "@/data/resume";
 
 export const runtime = "edge";
 
@@ -65,14 +64,6 @@ const styles = {
         border: "1px solid #e5e5e5",
         borderRadius: "12px",
     },
-    imageSection: {
-        position: "absolute",
-        top: "40px",
-        left: "40px",
-        display: "flex",
-        alignItems: "center",
-        zIndex: "2",
-    },
     mainContainer: {
         display: "flex",
         flexDirection: "column",
@@ -82,13 +73,6 @@ const styles = {
         width: "100%",
         position: "relative",
         zIndex: "1",
-    },
-    image: {
-        width: "140px",
-        height: "140px",
-        borderRadius: "24px",
-        border: "4px solid #e5e5e5",
-        objectFit: "cover",
     },
     title: {
         fontFamily: "Clash Display",
@@ -130,21 +114,12 @@ export default async function Image({
         const fontData = await getFontData();
         const { slug } = await params;
         const post = allPosts.find((p) => p._meta.path.replace(/\.mdx$/, "") === slug);
-        const imageUrl = DATA.avatarUrl
-            ? new URL(DATA.avatarUrl, DATA.url).toString()
-            : undefined;
-
         if (!post) {
             return new ImageResponse(
                 (
                     <div style={styles.outerWrapper}>
                         <div style={styles.middleWrapper}>
                             <div style={styles.wrapper}>
-                                {imageUrl && (
-                                    <div style={styles.imageSection}>
-                                        <img src={imageUrl} alt="Blog Post" style={styles.image} />
-                                    </div>
-                                )}
                                 <div style={styles.mainContainer}>
                                     <div style={styles.title}>Post Not Found</div>
                                 </div>
@@ -184,11 +159,6 @@ export default async function Image({
                 <div style={styles.outerWrapper}>
                     <div style={styles.middleWrapper}>
                         <div style={styles.wrapper}>
-                            {imageUrl && (
-                                <div style={styles.imageSection}>
-                                    <img src={imageUrl} alt={title} style={styles.image} />
-                                </div>
-                            )}
                             <div style={styles.mainContainer}>
                                 <div style={styles.title}>{title}</div>
                                 {description && (
